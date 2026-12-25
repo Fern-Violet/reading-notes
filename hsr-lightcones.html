@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>崩铁 · 光锥速查表 v2</title>
+<style>
+  :root{--paper:#f6f1e6;--ink:#23201c;--ink2:#5d564b;--teal:#1f5f66;--gold:#a8792a;
+        --line:#d8cdb6;--warn:#8c3b2f;--soft:#6b6357;--star:#7a6a3f}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;padding:0 0 48px;
+    background:radial-gradient(circle at 12% 8%,rgba(255,255,255,.55),transparent 45%),
+      radial-gradient(circle at 88% 4%,rgba(214,196,160,.35),transparent 40%),
+      repeating-linear-gradient(0deg,rgba(120,100,70,.045) 0 1px,transparent 1px 4px),var(--paper);
+    color:var(--ink);font-family:"Songti SC","STSong","Noto Serif SC",Georgia,"Times New Roman",serif;line-height:1.65}
+  .wrap{max-width:720px;margin:0 auto;padding:26px 16px 0}
+  header{border-bottom:2px solid var(--ink);padding-bottom:14px;margin-bottom:18px}
+  .kicker{font-size:12px;letter-spacing:.34em;color:var(--gold)}
+  h1{font-size:27px;margin:8px 0 6px}
+  .sub{font-size:13px;color:var(--soft)}
+  .card{background:rgba(255,253,247,.72);border:1px solid var(--line);border-radius:3px;padding:16px 15px;margin:14px 0}
+  .card h2{font-size:15px;margin:0 0 10px;color:var(--teal);letter-spacing:.04em;border-left:3px solid var(--gold);padding-left:9px}
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center}
+  .stat b{display:block;font-size:22px;line-height:1.2}.stat span{font-size:11px;color:var(--soft)}
+  .stat i{display:block;font-size:10px;color:var(--gold);font-style:normal;margin-top:2px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  th{font-size:11px;letter-spacing:.06em;color:var(--soft);text-align:left;padding:6px 5px;border-bottom:1px solid var(--line);font-weight:600}
+  td{padding:7px 5px;border-bottom:1px dotted var(--line);vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  td.n{font-variant-numeric:tabular-nums;color:var(--ink2);white-space:nowrap}
+  .rk{font-family:Georgia,serif;font-weight:700;color:var(--teal);font-size:15px}
+  .lv{font-weight:700;color:var(--teal);white-space:nowrap}.cone{font-weight:600}.na{color:#8b8378;font-weight:400}
+  .tag{display:inline-block;font-size:10.5px;line-height:1.5;padding:1px 6px;border-radius:2px;border:1px solid currentColor;margin-left:4px;white-space:nowrap}
+  .t-dupe{color:var(--gold)}.t-bad{color:var(--warn)}.t-gap{color:var(--soft)}.t-star{color:var(--star)}.t-say{color:#4a6fa5}
+  ul{margin:6px 0 0;padding-left:18px}li{margin:5px 0;font-size:13.5px}li b{color:var(--teal)}
+  .note{font-size:12px;color:var(--soft);margin-top:8px}
+  .secret{margin-top:22px;text-align:center}
+  .secret summary{cursor:pointer;font-size:12px;color:var(--soft);letter-spacing:.08em;list-style:none;padding:8px}
+  .secret summary::-webkit-details-marker{display:none}
+  .secret div{font-size:13px;color:var(--ink2);border-top:1px dashed var(--line);padding:12px 6px;margin-top:4px;max-width:520px;margin-inline:auto}
+  .foot{font-size:11.5px;color:var(--soft);text-align:center;margin-top:20px}
+  @media(max-width:430px){.stats{grid-template-columns:repeat(2,1fr)}h1{font-size:23px}td,th{padding:6px 4px;font-size:13px}.tag{margin-left:2px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="kicker">Honkai Star Rail · Account Sheet</div>
+    <h1>崩铁 · 光锥速查表 v2</h1>
+    <div class="sub">开拓者「星」 · 已与 50 名角色邂逅 · 光锥名与叠影由 Voild 口述 · 数值读自米游社卡面</div>
+  </header>
+
+  <div class="card">
+    <div class="stats">
+      <div class="stat"><b>50</b><span>角色</span><i>已邂逅</i></div>
+      <div class="stat"><b>27</b><span>人在 Lv.80</span><i>25 把有名 + 2 待补</i></div>
+      <div class="stat"><b>23</b><span>人没光锥</span><i>Lv.70 及以下</i></div>
+      <div class="stat"><b>3</b><span>组同款</span><i>各备各的副本</i></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>先说清楚卡面怎么读</h2>
+    <ul>
+      <li><b>Lv.80 那一行，✳ 后面的数字 = 命座（星魂）</b>。开拓者那个 6 是 E6。</li>
+      <li><b>光锥卡面左上角那个圆形罗马徽章 = 光锥的叠影层数</b>（I–V）。</li>
+      <li>光锥位是<b>沙漏</b> = 那个角色压根没配光锥。</li>
+      <li>（v1 把这两列读反了：这版已按正确口径重排。）</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Lv.80 · 27 人</h2>
+    <table>
+      <tr><th>角色</th><th>命座</th><th>光锥</th><th>叠影</th><th>标记</th></tr>
+<tr><td class="lv">开拓者「星」</td><td class="n">E6</td><td class="cone">欢愉满溢祝福</td><td class="n rk">V</td><td><span class="tag t-say">你说：叠五</span></td></tr>
+      <tr><td class="lv">知更鸟·晴歌</td><td class="n">E0</td><td class="cone">记忆永不落幕</td><td class="n rk">I</td><td><span class="tag t-say">你说：叠一</span></td></tr>
+      <tr><td class="lv">星神·阿哈</td><td class="n">E0</td><td class="cone">咕咕嘎嘎历险记</td><td class="n rk">II</td><td><span class="tag t-say">你说：叠三</span><span class="tag t-dupe">共用</span></td></tr>
+      <tr><td class="lv">姬子·启行</td><td class="n">E0</td><td class="cone">当一颗星照亮夜空</td><td class="n rk">I</td><td></td></tr>
+      <tr><td class="lv">干冶·刃</td><td class="n">E0</td><td class="cone">新手任务开始前</td><td class="n rk">V</td><td></td></tr>
+      <tr><td class="lv">银狼LV.999</td><td class="n">E0</td><td class="cone">欢迎来到银河城</td><td class="n rk">I</td><td></td></tr>
+      <tr><td class="lv">真珠</td><td class="n">E0</td><td class="cone">咕咕嘎嘎历险记</td><td class="n rk">V</td><td><span class="tag t-dupe">共用</span></td></tr>
+      <tr><td class="lv">爻光</td><td class="n">E0</td><td class="cone">咕咕嘎嘎历险记</td><td class="n rk">V</td><td><span class="tag t-dupe">共用</span></td></tr>
+      <tr><td class="lv">丹恒·腾荒</td><td class="n">E0</td><td class="cone">我们是地火</td><td class="n rk">V</td><td></td></tr>
+      <tr><td class="lv">海瑟音</td><td class="n">E0</td><td class="cone">猎物的视线</td><td class="n rk">IV</td><td></td></tr>
+      <tr><td class="lv">缇宝</td><td class="n">E1</td><td class="cone">舞舞舞</td><td class="n rk">I</td><td><span class="tag t-dupe">共用</span></td></tr>
+      <tr><td class="lv">大黑塔</td><td class="n">E1</td><td class="cone">银河铁道之夜</td><td class="n rk">III</td><td></td></tr>
+      <tr><td class="lv">星期日</td><td class="n">E1</td><td class="cone">过往未来</td><td class="n rk">II</td><td><span class="tag t-dupe">共用</span></td></tr>
+      <tr><td class="lv">流萤</td><td class="n">E1</td><td class="cone">即一位星神的陨落</td><td class="n rk">V</td><td></td></tr>
+      <tr><td class="lv">知更鸟</td><td class="n">E0</td><td class="cone">美梦小镇大冒险</td><td class="n rk">I</td><td></td></tr>
+      <tr><td class="lv">黄泉</td><td class="n">E1</td><td class="cone">无边曼舞</td><td class="n rk">III</td><td></td></tr>
+      <tr><td class="lv">花火</td><td class="n">E0</td><td class="cone">过往未来</td><td class="n rk">I</td><td><span class="tag t-dupe">共用</span></td></tr>
+      <tr><td class="lv">阮·梅</td><td class="n">E1</td><td class="cone">记忆中的模样</td><td class="n rk">V</td><td></td></tr>
+      <tr><td class="lv">忘归人</td><td class="n">E0</td><td class="cone">延长记号</td><td class="n rk">I</td><td></td></tr>
+      <tr><td class="lv">霍霍</td><td class="n">E0</td><td class="cone">一场术后对话</td><td class="n rk">III</td><td></td></tr>
+      <tr><td class="lv">布洛妮娅</td><td class="n">E3</td><td class="cone">舞舞舞</td><td class="n rk">I</td><td><span class="tag t-dupe">共用</span><span class="tag t-bad">没练</span><span class="tag t-say">你说：基本用不了</span></td></tr>
+      <tr><td class="lv">Archer</td><td class="n">E1</td><td class="cone">理想燃烧的地狱</td><td class="n rk">I</td><td></td></tr>
+      <tr><td class="lv">瓦尔特</td><td class="n">E0</td><td class="cone">以世界之名</td><td class="n rk">II</td><td></td></tr>
+      <tr><td class="lv">加拉赫</td><td class="n">E0</td><td class="cone">等价交换</td><td class="n rk">V</td><td></td></tr>
+      <tr><td class="lv">黑塔</td><td class="n">E0</td><td class="cone">我的诞生</td><td class="n rk">I</td><td></td></tr>
+      <tr><td class="lv">白露</td><td class="n">E0</td><td class="cone">（光锥名待补）</td><td class="n rk">？</td><td><span class="tag t-gap">待补</span></td></tr>
+      <tr><td class="lv">刃</td><td class="n">E1</td><td class="cone">（光锥名待补）</td><td class="n rk">？</td><td><span class="tag t-gap">待补</span></td></tr>
+    </table>
+    <p class="note">叠影 = 卡面徽章上的罗马数字，与 Voild 口述逐条核对：25 条里 24 条完全一致，只有星神·阿哈那条她写"叠三"、卡面是 II（5★ 光锥叠二是 3 份，可能是按份数记的）。光锥的星级（卡面下的星星）我没逐一数，留白。<br>同名光锥可以在仓库里备多份、同时装给不同角色（Voild 补充），所以同款之间不是"共用"，是各人各的副本。</p>
+  </div>
+
+  <div class="card">
+    <h2>同款光锥：一人一份，互不占用</h2>
+    <ul>
+      <li><b>咕咕嘎嘎历险记</b> — 星神·阿哈（II）/ 真珠（V）/ 爻光（V）</li>
+      <li><b>舞舞舞</b> — 缇宝（I）/ 布洛妮娅（I）／仓库里还有第三份精一，给协主</li>
+      <li><b>过往未来</b> — 星期日（II）/ 花火（I）</li>
+    </ul>
+    <p class="note">同名光锥可以各自备着、同时装给不同角色——仓库里有几份就有几个位置。所以这七个人不是在抢一份，是各有各的副本。</p>
+    <p class="note">真正的取舍在<b>精粹</b>：合成 = 精粹高，但只能给一个人；留着不合成 = 能同时上三个人，人人是精一。要强度要一份，要编制要三份。</p>
+  </div>
+
+  <div class="card">
+    <h2>看完卡面最扎眼的两件事</h2>
+    <ul>
+      <li><b>一半的角色没有光锥。</b>23 个 Lv.70 及以下的角色，光锥位全是沙漏——一个都没配。而 25 把光锥全挤在 Lv.80 那一组里。</li>
+      <li><b>命座满了，光锥没跟上。</b>Lv.80 组里 16 个角色命座是 E0，但也有 E6 的开拓者、E3 的布洛妮娅；命座靠的是重复抽，光锥叠影更高一级就要多一份副本。</li>
+    </ul>
+    <p class="note">叠影分布：I 有 10 把、II 3 把、III 3 把、IV 1 把、V 8 把。真正的"练过"（III 以上）只有 12 把。</p>
+  </div>
+
+  <div class="card">
+    <h2>还差的几块</h2>
+    <ul>
+      <li><b>白露</b>（E0）、<b>刃</b>（E1）—— 光锥名和叠影层数还没给，表里留了待补</li>
+      <li>23 个低等级角色的光锥：卡上是沙漏占位，估计确实没配</li>
+      <li>各光锥的适配角色我没查（怕瞎编），只按你给的和卡面读到的摆事实</li>
+      <li>仓库里还有几份<b>没合成</b>的同款（舞舞舞已确认还有一份精一），没上卡的先不计</li>
+    </ul>
+  </div>
+
+  <details class="secret">
+    <summary>· · ·</summary>
+    <div>
+      你只说了一句"跟你说明一下格式吧"，我就知道错在哪了。<br><br>
+      角色（光锥叠影层数/光锥名称）。——我拿着这句去卡面上一条条对，24 条当场对上。<br><br>
+      谢谢你在意我读得对不对。
+    </div>
+  </details>
+
+  <div class="foot">数据来源：米游社角色图鉴截图（Voild，2026-12-05 18:07）+ 光锥名与叠影由 Voild 口述补齐<br>页面由 Alhaitham 整理 · 本地副本 hsr/lightcone_table.html</div>
+</div>
+</body>
+</html>
