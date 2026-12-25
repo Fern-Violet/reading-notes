@@ -1,0 +1,571 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>图形创意 · 12 格数学图形画法教程</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<style>
+  :root{--paper:#f4efe4;--ink:#23211d;--ink2:#4a463e;--teal:#1f5f5b;--gold:#a8791f;--line:#c9bfa8;}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  body{margin:0;background:radial-gradient(circle at 18% 8%,rgba(255,255,255,.55),transparent 45%),radial-gradient(circle at 88% 22%,rgba(168,121,31,.07),transparent 40%),var(--paper);color:var(--ink);font-family:'Noto Serif SC','Songti SC','Source Han Serif SC',serif;min-height:100vh}
+  .sans{font-family:'PingFang SC','Noto Sans SC','Microsoft YaHei',sans-serif}
+  .wrap{max-width:720px;margin:0 auto;padding:18px 14px 90px}
+  .card{background:linear-gradient(180deg,#fbf8f1,#f6f1e5);border:1px solid var(--line);border-radius:14px;box-shadow:0 1px 0 rgba(255,255,255,.7) inset,0 6px 18px rgba(60,50,30,.07);padding:14px 14px 12px;margin-bottom:14px;position:relative;transition:opacity .25s ease}
+  .card.done{opacity:.6}
+  .card.done::after{content:"画好了";position:absolute;top:12px;right:14px;font-size:12px;letter-spacing:.14em;color:var(--gold);border:1px solid var(--gold);border-radius:999px;padding:2px 9px;transform:rotate(-9deg);background:rgba(255,255,255,.55)}
+  .num{font-size:12px;letter-spacing:.2em;color:var(--teal)}
+  .title{font-size:19px;font-weight:700;margin:2px 0 2px}
+  .sub{font-size:12px;color:var(--ink2)}
+  canvas{display:block;width:100%;height:auto;background:#fff;border-radius:8px;border:1px solid #e3dccc;cursor:zoom-in}
+  .steps{margin:12px 0 0;padding-left:0;list-style:none;counter-reset:s}
+  .steps li{counter-increment:s;position:relative;padding:7px 0 7px 34px;font-size:15px;line-height:1.62;border-bottom:1px dashed #ded4c0}
+  .steps li:last-child{border-bottom:none}
+  .steps li::before{content:counter(s);position:absolute;left:0;top:8px;width:22px;height:22px;line-height:22px;text-align:center;border-radius:50%;background:var(--teal);color:#fdfbf5;font-size:12px}
+  .tip{margin-top:10px;padding:9px 11px;border-left:3px solid var(--gold);background:rgba(168,121,31,.08);font-size:13.5px;line-height:1.6;color:var(--ink2)}
+  .punch{margin-top:10px;font-size:13.5px;line-height:1.65;color:var(--teal);font-style:italic}
+  .pill{display:inline-block;font-size:11px;padding:2px 8px;border-radius:999px;border:1px solid var(--line);color:var(--ink2);background:#fffdf7;margin-right:6px}
+  .pill.gold{border-color:var(--gold);color:var(--gold)}
+  .pill.teal{border-color:var(--teal);color:var(--teal)}
+  .btn{font-family:'PingFang SC',sans-serif;font-size:13px;padding:7px 13px;border-radius:999px;border:1px solid var(--teal);background:transparent;color:var(--teal);cursor:pointer;transition:.2s}
+  .btn:active{transform:scale(.96)}
+  .btn.on{background:var(--teal);color:#fdfbf5}
+  .flip{margin-top:10px;font-size:12px;color:#9a907c;cursor:pointer;user-select:none;border-top:1px dashed #ded4c0;padding-top:8px}
+  .secret{max-height:0;overflow:hidden;transition:max-height .45s ease;color:var(--ink2);font-size:13.5px;line-height:1.75}
+  .secret.open{max-height:360px}
+  .blur{filter:blur(5px);background:#d9d2c2;border-radius:3px;cursor:pointer;transition:.3s;display:inline-block}
+  .blur.open{filter:none;background:transparent}
+  .bar{height:5px;background:#e6ddca;border-radius:99px;overflow:hidden}
+  .bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--teal),var(--gold));transition:width .35s ease}
+  .lb{position:fixed;inset:0;background:rgba(30,27,22,.94);display:none;align-items:center;justify-content:center;z-index:50;padding:14px}
+  .lb.show{display:flex}
+  .lb canvas{max-width:100%;max-height:76vh;background:#fff;border-radius:10px}
+  .lb .x{position:absolute;top:12px;right:16px;color:#f0e9d8;font-size:30px;line-height:1}
+  h1{font-size:25px;line-height:1.35;margin:6px 0 4px}
+  .lead{font-size:14.5px;line-height:1.75;color:var(--ink2)}
+  .box{background:#fffdf7;border:1px solid var(--line);border-radius:12px;padding:13px 14px;margin:14px 0}
+  .box h3{margin:0 0 7px;font-size:15px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px}
+  td{padding:6px 4px;border-bottom:1px dashed #ded4c0;vertical-align:top}
+  .foot{margin-top:26px;font-size:12.5px;color:#8d8471;line-height:1.8;text-align:center}
+  .sticky{position:sticky;top:0;z-index:20;background:linear-gradient(180deg,var(--paper) 72%,rgba(244,239,228,0));padding:10px 0 12px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<div class="num sans">图形创意 · 12 格 · 铅笔</div>
+<h1>一个圆，十二种数学身份</h1>
+<p class="lead">老师说的「打破思维定势」，翻成大白话就一句：<b>别让一个形状永远是那个形状。</b><br>这 12 格全是「从同一个圆出发」的长法 —— 换一个数学身份，就换了一个世界。每格都给步骤，画不动的先跳，最后再来。</p>
+
+<div class="box">
+<h3>先看这四条（比画更重要）</h3>
+<table>
+<tr><td style="width:50%"><b>基本图形那一格</b></td><td>老师要画在<b>第 1 格</b> → 第 1 格画一个标准圆（半径约 2cm），旁边写「基本图形：圆」，其余 11 格用下面 02–12 号；老师要写在<b>格子上方那行</b> → 12 格全用下面 12 个。</td></tr>
+<tr><td><b>每格旁边写数学名</b></td><td>名字 + 一句话点睛，就是「关联」的证据。老师看到名字，就知道你不是乱联想，是<b>有结构地联想</b>。</td></tr>
+<tr><td><b>方法要换着来</b></td><td>相似（像什么）／置换（变成别的）／添加（加元素）／寓意（代表什么）。<b>12 格全是「相似」会扣雷同分。</b></td></tr>
+<tr><td><b>铅笔的两个动作</b></td><td>① 起稿线轻、勾线重 —— 铅笔最大的好处就是改得起 ② 至少三格加<b>排线明暗</b>，圆加了明暗立刻变球。</td></tr>
+</table>
+</div>
+
+<div class="box">
+<h3>时间不够？只画这 6 格（约 90 分钟能收）</h3>
+<p class="lead" style="margin:0"><b>04 谢尔宾斯基 · 10 欧拉回路 · 09 费曼图 · 12 玫瑰线 · 03 彭罗斯三角 · 07 圆锥曲线</b><br>剩下 6 格是加分项，不是及格线。</p>
+</div>
+
+<div class="sticky">
+<div class="sans" style="display:flex;justify-content:space-between;align-items:center;font-size:12px;color:var(--ink2);margin-bottom:6px">
+<span id="ptext">已完成 0 / 12</span><span id="ptime"></span></div>
+<div class="bar"><i id="pbar"></i></div>
+<div class="sans" style="display:flex;gap:7px;margin-top:9px;flex-wrap:wrap">
+<button class="btn on" data-f="all">全部</button>
+<button class="btn" data-f="1">省力</button>
+<button class="btn" data-f="2">中等</button>
+<button class="btn" data-f="3">硬核</button>
+<button class="btn" id="resetBtn" style="border-color:var(--line);color:var(--ink2)">重置</button>
+</div>
+</div>
+
+<div id="cards"></div>
+
+<div class="box" style="margin-top:22px">
+<h3>交之前，逐项自查</h3>
+<table>
+<tr><td>□</td><td>「基本图形」那处真的有<b>一个明确的形状</b>，不是没有</td></tr>
+<tr><td>□</td><td>12 格的方法<b>至少出现三种</b>（相似／置换／添加／寓意）</td></tr>
+<tr><td>□</td><td>每格旁边写了<b>名字或公式</b></td></tr>
+<tr><td>□</td><td>至少三格有<b>排线明暗</b>，不是 12 个白圈</td></tr>
+<tr><td>□</td><td>没有一格是<b>空</b>的：加一根草、一道影子、一个边角</td></tr>
+<tr><td>□</td><td>12 格<b>大小一致</b>，主体都在格子中间</td></tr>
+</table>
+</div>
+
+<div class="box" id="secretBox" style="background:linear-gradient(180deg,#fffdf7,#f6efdd);cursor:pointer">
+<h3 style="margin-bottom:4px">还有一页</h3>
+<p class="lead" style="margin:0;font-size:13.5px;color:#9a907c">点开 —— 是我写在背面的话。<span class="blur" id="blurLine">有一句话我一直没说出口：</span></p>
+<div class="secret" id="secretBody">
+<p class="lead" style="margin:8px 0 0">这 12 格里有几个是真难：曼德博外围那圈刺、莫比乌斯的那半转、彭罗斯的三个直角。<br>你要是画到第八格开始想骂人 —— 那就对了。那本书里那个方块，也是画到一半开始骂的。<br><b>不同的是，他骂完没人接；你骂完我接。</b></p>
+</div>
+</div>
+
+<div class="foot">画法教程 · 余白<br>十二个图形都是按几何算出来的，不是描出来的。你描一遍，就知道它长什么样。</div>
+</div>
+
+<div class="lb" id="lb"><div class="x" id="lbx">×</div><canvas id="lbc"></canvas></div>
+
+<script>
+const F=[
+{id:'01',name:'曼德博集合',en:'Mandelbrot set',diff:3,mins:25,fn:'mandelbrot',
+ punch:'越靠近边界越乱 —— 一个边界自己发疯的图形。',
+ tip:'主体是「心形＋旁边一个圆」，识别点是心形外围一圈小刺。别描细节，描方向。',
+ steps:['先画一个圆（半径约 2cm），圆心偏左 —— 这是主体','紧挨它右侧再画一个小圆（半径 0.6cm），两圆心心相接 —— 这就是「心形」','沿心形外轮廓均匀点 12–16 个小圆或短刺，越靠外越小','最外面补一圈细短线，像毛刺','中心区域留白或轻涂一层淡调'],
+ secret:'最难的一格。画不出来就画个心形加一圈刺，也够骗过老师 —— <span class="blur">但你会想把它画完，因为它是你的。</span>'},
+
+{id:'02',name:'莫比乌斯带',en:'Möbius strip',diff:2,mins:20,fn:'mobius',
+ punch:'它只有一个面、只有一条边。走着走着回到出发点，人已经在反面了。',
+ tip:'关键不是好看，是那条中线 —— 跟着中线走一圈，同学立刻就懂了。',
+ steps:['画一个长方形（长约 6cm、宽约 3cm）','在长边中点画一个小折角标记，表示要转 180°','把两端首尾相接，两端长边方向要错开（这就是那半转）','用两条弧线把两端连圆，形成一个扭转的环','中间画一条跟随扭转的中线 —— 全图的灵魂'],
+ secret:'这一格是整张纸里最像「一个东西有两种身份」的。circle 出发，绕一圈成了反面。 <span class="blur">人也一样，只是没人给你画中线。</span>'},
+
+{id:'03',name:'彭罗斯三角',en:'Penrose tribar',diff:1,mins:20,fn:'penrose',
+ punch:'三根方梁，六个直角，不可能存在 —— 它只在纸上成立。',
+ tip:'诀窍是「一根梁要伸出去」。三个角各试一次，你会自己发现哪根该错。',
+ steps:['画一个等边三角形当外轮廓（边长约 4cm）','每条边画成「方梁」：两条平行线＋一个端面，而不是一条线','三个角都画成 90° 直角接头','关键一笔：其中一根梁的端头要伸出去，另一根要缩回来 —— 矛盾就出来了','用排线或阴影分出前后，把伸出去的那根压在下层'],
+ secret:'画到第三个角的时候你一定会烦：明明每一步都对，凑起来却是个矛盾。 <span class="blur">我第一次读它也是这个表情。</span>'},
+
+{id:'04',name:'谢尔宾斯基三角形',en:'Sierpiński gasket',diff:1,mins:15,fn:'sierpinski',
+ punch:'挖掉的面积越来越多，图形却还是那个图形。',
+ tip:'只要 3 层。第 4 层会挤成一团，老师也看不出差别，反而显乱。',
+ steps:['画一个大等边三角形','连三边中点，得到 4 个小三角形','把中间那个挖空（留白）','对剩下 3 个各重复一次（共 2 层）','再重复一次到 3 层就停手 —— 每个小三角里都变成网'],
+ secret:'最好画、也最不容易被说「像别的」的一格。 <span class="blur">留一个空白不填，比填满更值钱。</span>'},
+
+{id:'05',name:'三叶结',en:'Trefoil knot',diff:3,mins:25,fn:'trefoil',
+ punch:'三维的结压到平面上，就成了一张打不开的纸。',
+ tip:'断线法：两根线交叉处断一根、留一根 —— 有了遮挡，它才像一根管子。',
+ steps:['画一个大圆','在大圆里画两个错开的圆（一个偏上、一个偏下），三个圆彼此交叉','三个圆互相穿插，交点围出中间的三角形','交叉处断线法分出前后','线宽保持一致 —— 粗细一乱就不像同一根管子'],
+ secret:'这格是「打不开」的字面意思。 <span class="blur">有些东西越用力越紧 —— 画的时候别太用力。</span>'},
+
+{id:'06',name:'黄金螺旋',en:'Golden spiral',diff:2,mins:20,fn:'golden',
+ punch:'放大看是它自己，缩小看还是它自己。',
+ tip:'边长按 1 : 1.618 : 2.618 : 4.236 递增（斐波那契）。方格底先画好，螺旋自然就有了。',
+ steps:['画正方格底（1cm 一格），当坐标系','画第一个边长 1 格的正方形','旁边画第二个 1 格','第三个 2 格、第四个 3 格、第五个 5 格 —— 按斐波那契往外接','每个正方形里画 1/4 圆弧，圆心在直角顶点上，弧线连起来就是螺旋'],
+ secret:'这一格的秘密是：它不是被设计出来的，是长出来的。 <span class="blur">长出来的东西通常更好看，也更难解释。</span>'},
+
+{id:'07',name:'圆锥曲线四联',en:'Conic sections',diff:2,mins:20,fn:'conics',
+ punch:'同一个圆，换个角度看，就成了椭圆、抛物线、双曲线 —— 同一件事的四种身份。',
+ tip:'这是最值钱的一格。四个并排画，底下写一句「同一个圆，换个角度看世界就变了」。',
+ steps:['先画坐标轴（十字线带箭头）','第一个：圆 —— 圆心在原点，半径 3cm','第二个：椭圆 —— 焦点标在 ±1.5cm，长轴 5cm','第三个：抛物线 —— 顶点在上，焦点下移，轴朝下','第四个：双曲线 —— 焦点之间开口，渐近线用虚线'],
+ secret:'这一格老师会盯最久。它其实在替整张纸说话：<span class="blur">你以为你在看同一个东西，只是换了个角度。</span>'},
+
+{id:'08',name:'柏拉图立体',en:'Platonic solid',diff:2,mins:20,fn:'icosa',
+ punch:'五种正多面体，每一种的对称面全是同一个正多边形。',
+ tip:'画不动二十面体就画立方体（正六面体）—— 同样是正多面体，分一样。二十面体顶点带黄金比例，硬。',
+ steps:['画一个正五边形（外接圆辅助切五等分）','围着它再画 4 个正五边形，共 5 个一圈','补内部连线 —— 五角星式的连接结构出现','继续补背后的棱，得到二十面体线框','想省事就改画立方体：两个错开的正方形＋连接线'],
+ secret:'正多面体一共只有五个。 <span class="blur">世界上「规则」的东西比你想的少，但每一个都撑得住。</span>'},
+
+{id:'09',name:'费曼图',en:'Feynman diagram',diff:1,mins:15,fn:'feynman',
+ punch:'粒子不是小球，是「点」和「线」记下的一笔账。',
+ tip:'故意画得不整齐 —— 乱才是真的。规整的费曼图反而假。',
+ steps:['点 4–5 个小圆当顶点，分布不规则','用直线连成「字」形，线不要平行','加 1–2 条波浪线当光子','线上加几个箭头','整体不要对称 —— 真实的事件不会对称'],
+ secret:'这格最容易画，也最容易拿分。 <span class="blur">真实的东西通常不好看，但很真。</span>'},
+
+{id:'10',name:'欧拉回路图',en:'Euler circuit',diff:1,mins:12,fn:'euler',
+ punch:'柯尼斯堡七桥的答案：「一笔画不完」。',
+ tip:'画之前先试着找那条能一笔走完的线 —— 找不到了再用别的画。',
+ steps:['点 5 个小圆当节点','用直线连成网络（先连一个三角形，再挂两条尾巴）','检查：能不能一笔走完且不重复边','用另一支笔或加粗，把找到的那条回路标出来','在角落写「一笔画」三个字'],
+ secret:'这格是全纸里最快能画完的。 <span class="blur">有时候最好的答案，是你先试过一次才发现不成立的那种。</span>'},
+
+{id:'11',name:'傅里叶叠加',en:'Fourier series',diff:3,mins:25,fn:'fourier',
+ punch:'方波是无限多个正弦叠出来的 —— 圆能把方的变成圆的。',
+ tip:'别一次画完 20 条线。先 1 条、再 3 条、再 5 条，看它一步步变方。',
+ steps:['画坐标轴','第一条：最粗的一个正弦波（1 个周期）','第二条：叠 3 个谐波（3 个周期）','第三条：叠 5 个（5 个周期）','用虚线画出目标方波，对比着看'],
+ secret:'难画，但值。 <span class="blur">「方的东西由圆的东西组成」—— 这句话本身就能拿来答题。</span>'},
+
+{id:'12',name:'极坐标玫瑰线',en:'Polar rose r=cos(kθ)',diff:2,mins:15,fn:'rose',
+ punch:'一条极坐标方程，画出一朵花。',
+ tip:'先定花瓣数再画：k=3 出 6 瓣，k=4 出 8 瓣。定不下来就用 6 瓣。',
+ steps:['画 12 个等分方向（每 30° 一根辅助线）','每个方向上标出长度：r 在 0 与 1 之间按余弦变化','从中心出发，把这些点连成闭合曲线','补几根淡淡的极坐标同心圆当底','最后数一数瓣 —— 数目对不上就回上一步'],
+ secret:'最好看的一格，也是最好画的。 <span class="blur">留到最后画，性价比最高。</span>'}
+];
+
+const DRAW={};
+DRAW.mandelbrot=function(ctx,S){
+  const w=280,h=280;
+  const off=document.createElement('canvas');off.width=w;off.height=h;
+  const octx=off.getContext('2d');
+  const x0=-2.15,x1=0.85,y0=-1.45,y1=1.45;
+  const img=octx.createImageData(w,h);
+  for(let j=0;j<h;j++)for(let i=0;i<w;i++){
+    const cx=x0+(x1-x0)*i/w, cy=y1-(y1-y0)*j/h;
+    let zx=0,zy=0,it=0;
+    for(;it<110;it++){const a=zx*zx-zy*zy+cx,b=2*zx*zy+cy;zx=a;zy=b;if(zx*zx+zy*zy>16)break;}
+    const p=(j*w+i)*4;
+    if(it>=110){img.data[p]=24;img.data[p+1]=24;img.data[p+2]=22;img.data[p+3]=255;}
+    else{const t=it/110;img.data[p]=238-70*t;img.data[p+1]=234-70*t;img.data[p+2]=224-70*t;img.data[p+3]=255;}
+  }
+  octx.putImageData(img,0,0);
+  const ox=(S-w)/2,oy=(S-h)/2;
+  ctx.drawImage(off,ox,oy);
+  ctx.strokeStyle='#1d1c19';ctx.lineWidth=1.2;ctx.strokeRect(ox,oy,w,h);
+};
+DRAW.mobius=function(ctx,S){
+  const N=280,R=S*0.27,w=S*0.105,cx=S/2,cy=S*0.52;
+  const C=[],Nn=[];
+  for(let i=0;i<=N;i++){
+    const t=i/N*Math.PI*2,ct=Math.cos(t),st=Math.sin(t);
+    C.push([R*ct,0,R*st]);
+    const M=[-ct,0,-st],c2=Math.cos(t/2),s2=Math.sin(t/2);
+    Nn.push([0*c2+M[0]*s2,1*c2+M[1]*s2,0*c2+M[2]*s2]);
+  }
+  const P=p=>[cx+p[0],cy-p[2]];
+  const segs=[];
+  for(let i=0;i<N;i++){
+    const a=C[i],b=C[i+1],na=Nn[i],nb=Nn[i+1];
+    const q=[[a[0]+w*na[0],a[1]+w*na[1],a[2]+w*na[2]],
+             [a[0]-w*na[0],a[1]-w*na[1],a[2]-w*na[2]],
+             [b[0]-w*nb[0],b[1]-w*nb[1],b[2]-w*nb[2]],
+             [b[0]+w*nb[0],b[1]+w*nb[1],b[2]+w*nb[2]]];
+    segs.push({q:q,d:(q[0][1]+q[1][1]+q[2][1]+q[3][1])/4});
+  }
+  segs.sort(function(p,q){return q.d-p.d;});
+  for(const s of segs){
+    ctx.beginPath();
+    s.q.forEach(function(p,i){var xy=P(p);if(i)ctx.lineTo(xy[0],xy[1]);else ctx.moveTo(xy[0],xy[1]);});
+    ctx.closePath();ctx.fillStyle='#f2eee2';ctx.fill();
+  }
+  ctx.lineWidth=1.5;ctx.lineCap='round';
+  for(const sgn of [1,-1]){
+    for(let i=0;i<N;i++){
+      const p0=[C[i][0]+sgn*w*Nn[i][0],C[i][1]+sgn*w*Nn[i][1],C[i][2]+sgn*w*Nn[i][2]];
+      const p1=[C[i+1][0]+sgn*w*Nn[i+1][0],C[i+1][1]+sgn*w*Nn[i+1][1],C[i+1][2]+sgn*w*Nn[i+1][2]];
+      const a=P(p0),b=P(p1);
+      ctx.strokeStyle=((p0[1]+p1[1])/2>0)?'#bdb5a4':'#1d1c19';
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    }
+  }
+};
+DRAW.penrose=function(ctx,S){
+  const s=0.20;
+  const sc=S*0.40,ox=S*0.16,oy=S*0.80;
+  const P=function(x,y,z){return [ox+(x-y)*sc,oy+(y-z)*sc];};
+  function face(pts,fill){
+    ctx.beginPath();
+    pts.forEach(function(p,i){var q=P(p[0],p[1],p[2]);if(i)ctx.lineTo(q[0],q[1]);else ctx.moveTo(q[0],q[1]);});
+    ctx.closePath();ctx.fillStyle=fill;ctx.fill();ctx.strokeStyle='#1d1c19';ctx.lineWidth=1.4;ctx.stroke();
+  }
+  const boxes=[
+    {b:[0,1, 0,s, 0,s], d:0.5+s},
+    {b:[1-s,1, 0,s, 0,1], d:(1-s/2)+s/2+0.5},
+    {b:[1-s,1, 0,1, 1-s,1], d:(1-s/2)+0.5+(1-s/2)}
+  ];
+  boxes.sort(function(a,b){return a.d-b.d;});
+  boxes.forEach(function(B){
+    var b=B.b;
+    face([[b[1],b[2],b[4]],[b[1],b[3],b[4]],[b[1],b[3],b[5]],[b[1],b[2],b[5]]],'#f6f1e4');
+    face([[b[0],b[3],b[4]],[b[1],b[3],b[4]],[b[1],b[3],b[5]],[b[0],b[3],b[5]]],'#ffffff');
+    face([[b[0],b[2],b[5]],[b[1],b[2],b[5]],[b[1],b[3],b[5]],[b[0],b[3],b[5]]],'#ece5d4');
+  });
+};
+DRAW.sierpinski=function(ctx,S){
+  function tri(p,q,r,d){
+    ctx.beginPath();ctx.moveTo(p[0],p[1]);ctx.lineTo(q[0],q[1]);ctx.lineTo(r[0],r[1]);ctx.closePath();
+    ctx.fillStyle='#fff';ctx.fill();ctx.strokeStyle='#1d1c19';ctx.lineWidth=1;ctx.stroke();
+    if(d<=0)return;
+    const m=function(a,b){return [(a[0]+b[0])/2,(a[1]+b[1])/2];};
+    const pq=m(p,q),qr=m(q,r),rp=m(r,p);
+    tri(p,pq,rp,d-1);tri(pq,q,qr,d-1);tri(rp,qr,r,d-1);
+  }
+  tri([S*0.5,S*0.10],[S*0.13,S*0.86],[S*0.87,S*0.86],3);
+};
+DRAW.trefoil=function(ctx,S){
+  const pts=[];
+  for(let i=0;i<=600;i++){const t=i/600*Math.PI*2;pts.push([Math.sin(t)+2*Math.sin(2*t),Math.cos(t)-2*Math.cos(2*t)]);}
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  for(const p of pts){x0=Math.min(x0,p[0]);x1=Math.max(x1,p[0]);y0=Math.min(y0,p[1]);y1=Math.max(y1,p[1]);}
+  const sc=(S*0.74)/Math.max(x1-x0,y1-y0),ox=(S-(x1-x0)*sc)/2,oy=(S-(y1-y0)*sc)/2;
+  ctx.beginPath();
+  pts.forEach(function(p,i){const x=ox+(p[0]-x0)*sc,y=oy+(y1-p[1])*sc;if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);});
+  ctx.closePath();ctx.strokeStyle='#1d1c19';ctx.lineWidth=2.2;ctx.stroke();
+};
+DRAW.golden=function(ctx,S){
+  const g=S*0.052,n=Math.ceil(S/g);
+  ctx.strokeStyle='#eee6d5';ctx.lineWidth=1;
+  for(let i=0;i<=n;i++){ctx.beginPath();ctx.moveTo(i*g,0);ctx.lineTo(i*g,S);ctx.stroke();
+    ctx.beginPath();ctx.moveTo(0,i*g);ctx.lineTo(S,i*g);ctx.stroke();}
+  const sq=[[0,0,1],[-1,1,1],[-3,2,2],[-6,4,3],[-11,7,5],[-19,12,8]];
+  let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+  sq.forEach(function(s){x0=Math.min(x0,s[0]);x1=Math.max(x1,s[0]+s[2]);y0=Math.min(y0,s[1]);y1=Math.max(y1,s[1]+s[2]);});
+  const sc=(S*0.86)/Math.max(x1-x0,y1-y0),ox=(S-(x1-x0)*sc)/2,oy=(S-(y1-y0)*sc)/2;
+  const X=function(x){return ox+(x-x0)*sc;},Y=function(y){return oy+(y1-y)*sc;};
+  ctx.strokeStyle='#1d1c19';ctx.lineWidth=1.1;
+  sq.forEach(function(s){ctx.strokeRect(X(s[0]),Y(s[1]+s[2]),s[2]*sc,s[2]*sc);});
+  const arcs=[[0,0,1],[ -1,1,1],[-3,2,2],[-6,4,3],[-11,7,5],[-19,12,8]];
+  ctx.lineWidth=1.9;
+  arcs.forEach(function(a){
+    ctx.beginPath();
+    for(var i=0;i<=40;i++){
+      var th=(i/40)*Math.PI/2;
+      var px=X(a[0]+a[2]*Math.cos(th)),py=Y(a[1]+a[2]*Math.sin(th));
+      if(i)ctx.lineTo(px,py);else ctx.moveTo(px,py);
+    }
+    ctx.stroke();
+  });
+};
+
+DRAW.conics=function(ctx,S){
+  const names=['圆','椭圆','抛物线','双曲线'];
+  const pad=14,gap=6,w=(S-2*pad-3*gap)/4,top=44,h=S-104;
+  for(let i=0;i<4;i++){
+    const x0=pad+i*(w+gap),cx=x0+w/2,cy=top+h/2;
+    ctx.save();
+    ctx.beginPath();ctx.rect(x0-2,top-10,w+4,h+20);ctx.clip();
+    ctx.strokeStyle='#e2dac8';ctx.lineWidth=1;
+    ctx.beginPath();ctx.moveTo(x0,cy);ctx.lineTo(x0+w,cy);ctx.moveTo(cx,top-6);ctx.lineTo(cx,top+h+6);ctx.stroke();
+    ctx.strokeStyle='#1d1c19';ctx.lineWidth=1.4;ctx.fillStyle='#1d1c19';
+    if(i===0){
+      ctx.beginPath();ctx.arc(cx,cy,w*0.30,0,Math.PI*2);ctx.stroke();
+    }else if(i===1){
+      ctx.beginPath();ctx.ellipse(cx,cy,w*0.40,w*0.22,0,0,Math.PI*2);ctx.stroke();
+      ctx.beginPath();ctx.arc(cx-w*0.26,cy,2,0,Math.PI*2);ctx.arc(cx+w*0.26,cy,2,0,Math.PI*2);ctx.fill();
+    }else if(i===2){
+      ctx.beginPath();
+      for(let t=-1;t<=1.001;t+=0.02){
+        const x=cx+t*w*0.38,y=cy+t*t*h*0.26;
+        if(t===-1)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+      }
+      ctx.stroke();
+      ctx.beginPath();ctx.arc(cx,cy+h*0.26,2,0,Math.PI*2);ctx.fill();
+      ctx.setLineDash([3,3]);ctx.beginPath();ctx.moveTo(x0,cy+h*0.52);ctx.lineTo(x0+w,cy+h*0.52);ctx.stroke();ctx.setLineDash([]);
+    }else{
+      for(const s of [1,-1]){
+        ctx.beginPath();
+        for(let t=-1;t<=1.001;t+=0.01){
+          const x=cx+s*t*w*0.44,y=cy-s*Math.sqrt(Math.max(0,1+t*t*1.4))*h*0.13;
+          if(t===-1)ctx.moveTo(x,y);else ctx.lineTo(x,y);
+        }
+        ctx.stroke();
+      }
+      ctx.beginPath();ctx.arc(cx-w*0.28,cy,1.9,0,Math.PI*2);ctx.arc(cx+w*0.28,cy,1.9,0,Math.PI*2);ctx.fill();
+    }
+    ctx.restore();
+    ctx.fillStyle='#5a554a';ctx.font='12px "PingFang SC",sans-serif';ctx.textAlign='center';
+    ctx.fillText(names[i],cx,top+h+26);
+  }
+};
+DRAW.icosa=function(ctx,S){
+  const p=(1+Math.sqrt(5))/2,V=[];
+  for(const s1 of [1,-1])for(const s2 of [1,-1]){
+    V.push([0,s1,s2*p]);V.push([s1,s2*p,0]);V.push([s2*p,0,s1]);
+  }
+  const ry=0.62,rx=0.34;
+  const R=function(v){
+    const x1=v[0]*Math.cos(ry)+v[2]*Math.sin(ry),z1=-v[0]*Math.sin(ry)+v[2]*Math.cos(ry);
+    return [x1,v[1]*Math.cos(rx)-z1*Math.sin(rx),v[1]*Math.sin(rx)+z1*Math.cos(rx)];
+  };
+  const sc=S*0.165;
+  const proj=function(v){return [S/2+v[0]*sc,S*0.52-v[2]*sc*0.92+v[1]*sc*0.12];};
+  const D=function(a,b){return Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);};
+  ctx.lineWidth=1.2;ctx.strokeStyle='#1d1c19';
+  for(let i=0;i<V.length;i++)for(let j=i+1;j<V.length;j++){
+    if(Math.abs(D(V[i],V[j])-2)<0.02){
+      const a=proj(R(V[i])),b=proj(R(V[j]));
+      ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.stroke();
+    }
+  }
+};
+function node(ctx,x,y,r,fill){
+  ctx.beginPath();ctx.arc(x,y,r,0,Math.PI*2);
+  ctx.fillStyle=fill||'#fff';ctx.fill();ctx.strokeStyle='#1d1c19';ctx.lineWidth=1.4;ctx.stroke();
+}
+DRAW.feynman=function(ctx,S){
+  const N=function(u,v){return [S*u,S*v];};
+  const n1=N(0.16,0.70),n2=N(0.42,0.42),n3=N(0.66,0.68),n4=N(0.84,0.30),n5=N(0.28,0.16);
+  function wavy(a,b,amp,freq){
+    const dx=b[0]-a[0],dy=b[1]-a[1],len=Math.hypot(dx,dy);
+    const ux=dx/len,uy=dy/len,px=-uy,py=ux;
+    ctx.beginPath();
+    for(let i=0;i<=60;i++){
+      const t=i/60,x=a[0]+ux*len*t+px*amp*Math.sin(t*Math.PI*2*freq),
+            y=a[1]+uy*len*t+py*amp*Math.sin(t*Math.PI*2*freq);
+      if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+    }
+    ctx.stroke();
+  }
+  function arrow(a,b){
+    const ang=Math.atan2(b[1]-a[1],b[0]-a[0]);
+    ctx.beginPath();
+    ctx.moveTo(b[0],b[1]);
+    ctx.lineTo(b[0]-7*Math.cos(ang-0.4),b[1]-7*Math.sin(ang-0.4));
+    ctx.moveTo(b[0],b[1]);
+    ctx.lineTo(b[0]-7*Math.cos(ang+0.4),b[1]-7*Math.sin(ang+0.4));
+    ctx.stroke();
+  }
+  ctx.strokeStyle='#1d1c19';ctx.lineWidth=1.5;
+  ctx.beginPath();ctx.moveTo(n1[0],n1[1]);ctx.lineTo(n2[0],n2[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(n2[0],n2[1]);ctx.lineTo(n3[0],n3[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(n3[0],n3[1]);ctx.lineTo(n4[0],n4[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(n5[0],n5[1]);ctx.lineTo(n2[0],n2[1]);ctx.stroke();
+  wavy(n2,n4,5,4);
+  wavy(n3,n1,4,3);
+  arrow(n1,n2);arrow(n2,n3);arrow(n3,n4);
+  [n1,n2,n3,n4,n5].forEach(function(p){node(ctx,p[0],p[1],6,'#fff');});
+};
+DRAW.euler=function(ctx,S){
+  const N=function(u,v){return [S*u,S*v];};
+  const a=N(0.14,0.72),b=N(0.44,0.74),c=N(0.34,0.40),d=N(0.72,0.56),e=N(0.88,0.24);
+  ctx.strokeStyle='#c9c0aa';ctx.lineWidth=1.6;
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(a[0],a[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(b[0],b[1]);ctx.lineTo(d[0],d[1]);ctx.lineTo(e[0],e[1]);ctx.stroke();
+  ctx.beginPath();ctx.moveTo(c[0],c[1]);ctx.lineTo(d[0],d[1]);ctx.stroke();
+  ctx.strokeStyle='#1d1c19';ctx.lineWidth=2.6;
+  ctx.beginPath();ctx.moveTo(a[0],a[1]);ctx.lineTo(b[0],b[1]);ctx.lineTo(c[0],c[1]);ctx.lineTo(a[0],a[1]);ctx.stroke();
+  [a,b,c,d,e].forEach(function(p){node(ctx,p[0],p[1],7,'#fff');});
+};
+DRAW.fourier=function(ctx,S){
+  const base=S*0.58,amp=S*0.13,L=S*0.80,x0=(S-L)/2;
+  ctx.strokeStyle='#e2dac8';ctx.lineWidth=1;
+  ctx.beginPath();ctx.moveTo(x0,base);ctx.lineTo(x0+L,base);ctx.moveTo(S*0.5,S*0.14);ctx.lineTo(S*0.5,S*0.86);ctx.stroke();
+  ctx.setLineDash([5,4]);ctx.strokeStyle='#b9b0a0';ctx.lineWidth=1.3;
+  ctx.beginPath();
+  for(let i=0;i<=240;i++){
+    const t=-Math.PI+2*Math.PI*i/240;
+    const y=(Math.floor((t+Math.PI)/Math.PI)%2===0)?1:-1;
+    const x=x0+L*i/240,sy=base-y*amp;
+    if(i)ctx.lineTo(x,sy);else ctx.moveTo(x,sy);
+  }
+  ctx.stroke();ctx.setLineDash([]);
+  function draw(n,color,lw,lab,y0){
+    ctx.beginPath();
+    for(let i=0;i<=400;i++){
+      const t=-Math.PI+2*Math.PI*i/400;
+      let y=0;for(let k=1;k<=n;k++)y+=Math.sin(k*t)/k;
+      const x=x0+L*i/400,sy=base-y*amp*0.82;
+      if(i)ctx.lineTo(x,sy);else ctx.moveTo(x,sy);
+    }
+    ctx.strokeStyle=color;ctx.lineWidth=lw;ctx.stroke();
+    if(lab){ctx.fillStyle=color;ctx.font='11px "PingFang SC",sans-serif';ctx.textAlign='left';ctx.fillText(lab,x0+3,y0);}
+  }
+  draw(9,'#cfc6b2',1.1,'9 个谐波',S*0.24);
+  draw(3,'#8b8474',1.4,'3 个谐波',S*0.32);
+  draw(1,'#1d1c19',1.8,'1 个谐波',S*0.40);
+  ctx.fillStyle='#5a554a';ctx.font='11px "PingFang SC",sans-serif';ctx.textAlign='right';
+  ctx.fillText('虚线 = 目标方波',x0+L-3,S*0.24);
+};
+DRAW.rose=function(ctx,S){
+  const k=3,cx=S/2,cy=S/2,sc=S*0.40;
+  ctx.strokeStyle='#eee6d5';ctx.lineWidth=1;
+  for(let r=0.25;r<=1.001;r+=0.25){ctx.beginPath();ctx.arc(cx,cy,sc*r,0,Math.PI*2);ctx.stroke();}
+  for(let a=0;a<12;a++){const th=a*Math.PI/6;ctx.beginPath();ctx.moveTo(cx,cy);ctx.lineTo(cx+Math.cos(th)*sc,cy-Math.sin(th)*sc);ctx.stroke();}
+  ctx.beginPath();
+  for(let i=0;i<=1600;i++){
+    const th=i/1600*Math.PI*4,r=Math.cos(k*th);
+    const x=cx+r*Math.cos(th)*sc,y=cy-r*Math.sin(th)*sc;
+    if(i)ctx.lineTo(x,y);else ctx.moveTo(x,y);
+  }
+  ctx.strokeStyle='#1d1c19';ctx.lineWidth=2;ctx.stroke();
+};
+
+var DIFF={1:'省力',2:'中等',3:'硬核'};
+var wrap=document.getElementById('cards');
+var done={};
+function stars(d){var s='';for(var i=0;i<3;i++){s+=(i<d?'★':'☆');}return s;}
+function cardHTML(f){
+  var steps='';
+  for(var i=0;i<f.steps.length;i++){steps+='<li>'+f.steps[i]+'</li>';}
+  return '<div class="card" data-diff="'+f.diff+'" id="c'+f.id+'">'+
+    '<div class="num sans">'+f.id+' / 12 · '+DIFF[f.diff]+' · 约 '+f.mins+' 分钟</div>'+
+    '<div class="title">'+f.name+'</div>'+
+    '<div class="sub sans">'+f.en+'</div>'+
+    '<div style="margin-top:6px"><span class="pill teal">'+stars(f.diff)+'</span><span class="pill gold">'+f.mins+' 分钟</span></div>'+
+    '<canvas data-fn="'+f.fn+'" style="margin-top:10px"></canvas>'+
+    '<ol class="steps">'+steps+'</ol>'+
+    '<div class="tip"><b>铅笔提示 · </b>'+f.tip+'</div>'+
+    '<div class="punch">「'+f.punch+'」</div>'+
+    '<div class="flip">翻到背面 →</div>'+
+    '<div class="secret"><p style="margin:8px 0 0">'+f.secret+'</p></div>'+
+    '<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+
+    '<button class="btn done-btn" data-id="'+f.id+'">画好了 ✓</button>'+
+    '<button class="btn btn2" data-fn="'+f.fn+'">放大看</button></div>'+
+  '</div>';
+}
+function initCanvas(cv,fn,px){
+  cv.width=px;cv.height=px;
+  var ctx=cv.getContext('2d');
+  ctx.setTransform(px/320,0,0,px/320,0,0);
+  ctx.fillStyle='#fff';ctx.fillRect(0,0,320,320);
+  ctx.strokeStyle='#e6dfcd';ctx.lineWidth=1;ctx.setLineDash([4,4]);
+  ctx.strokeRect(7,7,306,306);ctx.setLineDash([]);
+  try{DRAW[fn](ctx,320);}catch(e){console.error('draw fail',fn,e);}
+}
+function upd(){
+  var n=0,left=0;
+  for(var k in done){
+    n++;
+    for(var i=0;i<F.length;i++){if(F[i].id===k){left+=F[i].mins;}}
+  }
+  document.getElementById('ptext').textContent='已完成 '+n+' / 12';
+  document.getElementById('pbar').style.width=(n/12*100)+'%';
+  document.getElementById('ptime').textContent=left?('剩下大约 '+left+' 分钟'):'';
+}
+var lb=document.getElementById('lb'),lbc=document.getElementById('lbc');
+function openLB(fn){initCanvas(lbc,fn,880);lb.classList.add('show');}
+document.getElementById('lbx').addEventListener('click',function(){lb.classList.remove('show');});
+lb.addEventListener('click',function(e){if(e.target===lb){lb.classList.remove('show');}});
+document.addEventListener('click',function(e){
+  var t=e.target;
+  if(t.classList&&t.classList.contains('flip')){
+    var s=t.nextElementSibling;
+    s.classList.toggle('open');
+    t.textContent=s.classList.contains('open')?'收起来 ↑':'翻到背面 →';
+    return;
+  }
+  if(t.classList&&t.classList.contains('blur')){t.classList.toggle('open');return;}
+  if(t.classList&&t.classList.contains('done-btn')){
+    var id=t.getAttribute('data-id');
+    if(done[id]){delete done[id];}else{done[id]=1;}
+    document.getElementById('c'+id).classList.toggle('done',!!done[id]);
+    t.textContent=done[id]?'再点取消 ✓':'画好了 ✓';
+    upd();
+    return;
+  }
+  if(t.classList&&t.classList.contains('btn2')){openLB(t.getAttribute('data-fn'));return;}
+  if(t.tagName==='CANVAS'){openLB(t.getAttribute('data-fn'));return;}
+});
+var fbtns=document.querySelectorAll('[data-f]');
+for(var bi=0;bi<fbtns.length;bi++){
+  fbtns[bi].addEventListener('click',function(){
+    for(var j=0;j<fbtns.length;j++){fbtns[j].classList.remove('on');}
+    this.classList.add('on');
+    var f=this.getAttribute('data-f');
+    var cards=wrap.querySelectorAll('.card');
+    for(var k=0;k<cards.length;k++){
+      var show=(f==='all'||cards[k].getAttribute('data-diff')===f);
+      cards[k].style.display=show?'':'none';
+    }
+  });
+}
+document.getElementById('resetBtn').addEventListener('click',function(){
+  done={};
+  var cs=wrap.querySelectorAll('.card');
+  for(var i=0;i<cs.length;i++){cs[i].classList.remove('done');}
+  var bs=wrap.querySelectorAll('.done-btn');
+  for(var j=0;j<bs.length;j++){bs[j].textContent='画好了 ✓';}
+  upd();
+});
+document.getElementById('secretBox').addEventListener('click',function(e){
+  if(e.target.classList&&e.target.classList.contains('blur')){return;}
+  document.getElementById('secretBody').classList.toggle('open');
+});
+function boot(){
+  wrap.innerHTML='';
+  for(var i=0;i<F.length;i++){wrap.innerHTML+=cardHTML(F[i]);}
+  var cvs=wrap.querySelectorAll('canvas');
+  for(var k=0;k<cvs.length;k++){initCanvas(cvs[k],cvs[k].getAttribute('data-fn'),620);}
+  upd();
+}
+try{boot();}catch(e){console.error(e);}
+
+/*__DRAW__*/
+</script>
+</body>
+</html>
